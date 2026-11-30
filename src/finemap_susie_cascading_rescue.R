@@ -847,7 +847,7 @@ Finemapper <- R6Class("Finemapper",
                         D,
                         coverage = self$cred_coverage, 
                         max_iter = self$susie_max_iter, 
-                        L = 5,  # Limit the number of components to 5 for stability
+                        L = max(floor(self$susie_l / 2), 1),  # Limit the number of components to half of the original to reduce complexity, or at least 1
                         estimate_prior_variance = TRUE,  # Enable prior variance estimation for regularization
                         estimate_prior_method = "EM",     # Use EM algorithm for stable estimation
                         scaled_prior_variance = 0.01,     # Regularization strength (smaller = more regularization)

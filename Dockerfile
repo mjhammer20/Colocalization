@@ -36,6 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zlib1g-dev \
     libdeflate-dev \
     libuv1-dev \
+    rsync \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
